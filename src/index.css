@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Brand & Surface Palette from Stitch Design */
+  --color-accent: #49607c;
+  --color-on-accent: #ffffff;
+  --color-accent-soft: #e9f1ff;
+  --color-on-accent-soft: #0f2942;
+  --color-success: #1b6e4a;
+  --color-on-success: #ffffff;
+  --color-warning: #8a5300;
+  --color-on-warning: #ffffff;
+
+  --color-light-primary: #001428;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #0f2942;
+  --color-light-on-primary-container: #e9f1ff;
+  --color-light-secondary: #565f6b;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #d8e0ef;
+  --color-light-on-secondary-container: #141c26;
+  --color-light-tertiary: #49607c;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #e9f1ff;
+  --color-light-on-tertiary-container: #0f2942;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+
+  --color-light-background: #faf9fb;
+  --color-light-on-background: #1b1c1e;
+  --color-light-surface: #faf9fb;
+  --color-light-surface-dim: #dbd9dc;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f5f3f5;
+  --color-light-surface-container: #efedf0;
+  --color-light-surface-container-high: #e9e8ea;
+  --color-light-surface-container-highest: #e3e2e4;
+  --color-light-on-surface: #1b1c1e;
+  --color-light-surface-variant: #e0e2ea;
+  --color-light-on-surface-variant: #43474d;
+  --color-light-outline: #74777e;
+  --color-light-outline-variant: #c3c6ce;
+  --color-light-inverse-surface: #0f2942;
+  --color-light-inverse-on-surface: #f2f0f3;
+  --color-light-inverse-primary: #b0c9e8;
+
+  /* Typography */
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-headline: "Manrope", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+
+  /* Spacing & Layout Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 80px;
+  --spacing-page-margin: 24px;
+
+  /* Transition Tokens */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 240ms;
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+}
+
+@keyframes modalBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-backdrop {
+  animation: modalBackdropIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
